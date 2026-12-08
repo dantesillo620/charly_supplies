@@ -81,7 +81,7 @@ function esquemaProducto(p: Producto): object {
       <section class="seccion superficie-oscura" aria-labelledby="relacionados-titulo">
         <div class="contenedor">
           <h2 id="relacionados-titulo" class="titulo-seccion relacionados">
-            Más {{ categoria().toLowerCase() }}
+            Más {{ tituloRelacionados() }}
           </h2>
           <app-product-grid [productos]="relacionados()" [ajustar]="true" />
         </div>
@@ -137,6 +137,10 @@ export default class ProductoPagina implements OnDestroy {
     const p = this.producto();
     return p ? nombreCategoria(p.categoria) : '';
   });
+  /** "Más encendedores", "Más accesorios" (no "Más otros accesorios"). */
+  protected readonly tituloRelacionados = computed(() =>
+    this.categoria().toLowerCase().replace(/^otros /, ''),
+  );
   protected readonly relacionados = computed(() => {
     const p = this.producto();
     if (!p) return [];

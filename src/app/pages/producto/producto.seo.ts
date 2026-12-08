@@ -3,6 +3,7 @@ import {
   enPromocion,
   formatearPrecio,
   productoPorId,
+  textoMayoreo,
   textoPrecio,
 } from '../../catalog/catalog.data';
 import { SeoData } from '../../core/seo/seo.service';
@@ -26,10 +27,11 @@ export const seoProducto: ResolveFn<SeoData> = (route) => {
       : enPromocion(p)
         ? ` a ${textoPrecio(p)} (antes ${formatearPrecio(p.precioAntes!)})`
         : ` a ${textoPrecio(p)}`;
+  const mayoreo = p.mayoreo ? ` (mayoreo: ${textoMayoreo(p)})` : '';
 
   return {
     description:
-      `${p.nombre}${precio}. ${p.descripcion ?? ''} Pídelo por WhatsApp a Charly Supplies.`
+      `${p.nombre}${precio}${mayoreo}. ${p.descripcion ?? ''} Pídelo por WhatsApp a Charly Supplies.`
         .replace(/\s+/g, ' ')
         .trim(),
     image: img ? (img.compartir ?? img.src) : undefined,

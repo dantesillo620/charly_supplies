@@ -160,6 +160,54 @@ export const PRODUCTOS: readonly Producto[] = [
     esEjemplo: false,
   },
 
+  // ——— Otros accesorios (precio de menudeo; `mayoreo` = precio por pieza en volumen) ———
+  {
+    id: 'acc-001',
+    nombre: 'Gasolina Zippo 355 ml',
+    categoria: 'otros',
+    descripcion:
+      'Lata de gasolina Zippo Lighter Fuel de 355 ml para encendedores de mecha, con boquilla a prueba de niños.',
+    imagenes: [foto('acc-001', 'Dos latas negras de gasolina Zippo Lighter Fuel de 355 ml')],
+    precio: 180,
+    mayoreo: { precio: 150, masDe: 5 },
+    destacado: false,
+    esEjemplo: false,
+  },
+  {
+    id: 'acc-002',
+    nombre: 'Gasolina Zippo 118 ml',
+    categoria: 'otros',
+    descripcion:
+      'Lata de gasolina Zippo Lighter Fuel de 118 ml para encendedores de mecha, con boquilla a prueba de niños.',
+    imagenes: [foto('acc-002', 'Dos latas negras de gasolina Zippo Lighter Fuel de 118 ml')],
+    precio: 90,
+    mayoreo: { precio: 70, masDe: 10 },
+    destacado: false,
+    esEjemplo: false,
+  },
+  {
+    id: 'acc-003',
+    nombre: 'Mecha Zippo',
+    categoria: 'otros',
+    descripcion: 'Mecha original Zippo de repuesto para encendedores de gasolina.',
+    imagenes: [foto('acc-003', 'Empaque negro y rojo de mecha original Zippo')],
+    precio: 50,
+    mayoreo: { precio: 40, masDe: 10 },
+    destacado: false,
+    esEjemplo: false,
+  },
+  {
+    id: 'acc-004',
+    nombre: 'Piedras Zippo',
+    categoria: 'otros',
+    descripcion: 'Paquete de 6 piedras originales Zippo de repuesto para encendedores.',
+    imagenes: [foto('acc-004', 'Dos paquetes de 6 piedras originales Zippo')],
+    precio: 50,
+    mayoreo: { precio: 40, masDe: 10 },
+    destacado: false,
+    esEjemplo: false,
+  },
+
   // ——— Fichas de ejemplo (solo visibles con MODO_DEMOSTRACION = true) ———
   {
     id: 'ejemplo-pip-01',
@@ -228,6 +276,12 @@ export function formatearPrecio(valor: number): string {
 
 export function textoPrecio(producto: Producto): string {
   return producto.precio != null ? formatearPrecio(producto.precio) : 'Consultar precio';
+}
+
+/** "$150 c/u en más de 5 piezas" (vacío si el producto no tiene mayoreo). */
+export function textoMayoreo(producto: Producto): string {
+  const m = producto.mayoreo;
+  return m ? `${formatearPrecio(m.precio)} c/u en más de ${m.masDe} piezas` : '';
 }
 
 export function enPromocion(producto: Producto): boolean {

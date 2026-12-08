@@ -14,6 +14,7 @@ export const MENSAJE_GENERAL =
 
 /**
  * Mensaje de pedido: incluye nombre, referencia, precio y el enlace a la página
+ * (sin artículo antes del nombre: sirve igual para "Encendedor…" y "Gasolina…")
  * del producto. WhatsApp muestra la foto del producto como vista previa del enlace.
  */
 export function mensajeProducto(producto: Producto): string {
@@ -21,8 +22,8 @@ export function mensajeProducto(producto: Producto): string {
   const enlace = urlAbsoluta(rutaProducto(producto));
   const pregunta =
     producto.precio != null
-      ? `Hola, quiero pedir el ${nombre} (ref. ${id}) de ${textoPrecio(producto)}. ¿Me confirmas disponibilidad y costo de envío?`
-      : `Hola, me interesa el ${nombre} (ref. ${id}). ¿Me compartes precio, disponibilidad y costo de envío?`;
+      ? `Hola, quiero pedir: ${nombre} (ref. ${id}) de ${textoPrecio(producto)}. ¿Me confirmas disponibilidad y costo de envío?`
+      : `Hola, me interesa: ${nombre} (ref. ${id}). ¿Me compartes precio, disponibilidad y costo de envío?`;
   return `${pregunta}\n\nFoto del producto: ${enlace}`;
 }
 

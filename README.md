@@ -12,7 +12,7 @@ se genera como HTML estático con su SEO ya incluido.
 | Comando | Qué hace |
 |---|---|
 | `npm start` | Servidor de desarrollo en http://localhost:4200 |
-| `npm run build` | Genera el sitio en `dist/charly-supplies/browser` |
+| `npm run build` | Genera el sitio en `dist/charly-supplies/browser` (incluye `sitemap.xml` y `robots.txt`) |
 | `npx ng test` | Ejecuta las pruebas |
 
 ## Editar contenido
@@ -27,7 +27,10 @@ se genera como HTML estático con su SEO ya incluido.
 - **Agregar un producto:** guarda la foto en `public/images/productos/` y ejecuta
   `scripts/optimizar-foto.sh "public/images/productos/Mi foto.png" enc-009` (macOS, requiere
   `brew install webp`). Luego copia una ficha en `PRODUCTOS` con `foto('enc-009', 'descripción')`.
-  Cada producto tiene su página `/catalogo/<id>`; agrégala también a `public/sitemap.xml`.
+  Cada producto tiene su página `/catalogo/<id>` y entra solo al sitemap al compilar.
+  Usa `enc-###` para encendedores y `acc-###` para otros accesorios.
+- **Mayoreo:** agrega `mayoreo: { precio: 150, masDe: 5 }` a la ficha y se muestra
+  "Mayoreo: $150 c/u en más de 5 piezas" en la tarjeta, el detalle y la descripción para Google.
 - **Promoción:** `PRECIO_ENCENDEDORES` en `catalog.data.ts`. Con `promocion: null` se muestra
   solo el precio regular.
 - **Pedido por WhatsApp:** el mensaje incluye producto, referencia, precio y el enlace a su
@@ -40,7 +43,7 @@ se genera como HTML estático con su SEO ya incluido.
 
 `urlSitio()` en `src/app/core/site.config.ts` toma el dominio automáticamente: en Vercel usa
 `VERCEL_PROJECT_PRODUCTION_URL` al compilar y en el navegador el dominio actual. Al compilar
-para Hostinger, cambia `SITE.url` al dominio definitivo y actualiza `robots.txt` y `sitemap.xml`.
+para Hostinger, cambia `SITE.url` al dominio definitivo (el sitemap y robots.txt lo toman de ahí).
 
 ## SEO
 
@@ -49,14 +52,14 @@ para Hostinger, cambia `SITE.url` al dominio definitivo y actualiza `robots.txt`
 - **Título y descripción por página:** propiedades `title` y `data.seo` en `src/app/app.routes.ts`.
 - `SeoTitleStrategy` aplica en cada ruta el título, la descripción, el canonical, Open Graph y
   Twitter Card. La página de inicio también agrega el JSON-LD `Store`.
-- `public/robots.txt` y `public/sitemap.xml`: actualiza el dominio y agrega cada página nueva.
+- `sitemap.xml` y `robots.txt` los genera `scripts/generar-sitemap.mjs` al final de `npm run build`
+  con todas las páginas prerenderizadas y el mismo dominio que `urlSitio()`. No se editan a mano.
 - Imagen para compartir en redes: `public/og-image.jpg` (1200×630).
 
 ## Agregar una página
 
 1. Crea el componente en `src/app/pages/<nombre>/<nombre>.ts` (con `export default`).
-2. Agrega la ruta con su `title` y `data.seo` en `app.routes.ts`.
-3. Agrega la URL a `public/sitemap.xml`.
+2. Agrega la ruta con su `title` y `data.seo` en `app.routes.ts` (entra sola al sitemap).
 
 ## Despliegue
 

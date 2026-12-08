@@ -21,6 +21,13 @@ export interface ImagenProducto {
   alto?: number;
 }
 
+export interface PrecioMayoreo {
+  /** Precio por pieza en MXN. */
+  precio: number;
+  /** Aplica al comprar más de esta cantidad de piezas (p. ej. 5 = "arriba de 5 piezas"). */
+  masDe: number;
+}
+
 export interface Producto {
   /** Referencia única; aparece en el mensaje de WhatsApp. Sin espacios. */
   id: string;
@@ -33,6 +40,8 @@ export interface Producto {
   precio?: number;
   /** Precio normal antes de la promoción (se muestra tachado). Omítelo si no hay promoción. */
   precioAntes?: number;
+  /** Precio por pieza al comprar más de `masDe` piezas. Omítelo si no hay mayoreo. */
+  mayoreo?: PrecioMayoreo;
   destacado: boolean;
   /** `true` solo para fichas de demostración (no se pueden consultar). */
   esEjemplo: boolean;

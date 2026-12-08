@@ -1,8 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { enPromocion, formatearPrecio, textoPrecio } from '../catalog.data';
+import { enPromocion, formatearPrecio, textoMayoreo, textoPrecio } from '../catalog.data';
 import { Producto } from '../catalog.models';
 
-/** Precio del producto; con promoción muestra el precio anterior tachado. */
+/**
+ * Precio del producto; con promoción muestra el precio anterior tachado y,
+ * si tiene precio de mayoreo, lo agrega debajo.
+ */
 @Component({
   selector: 'app-product-price',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -14,6 +17,9 @@ import { Producto } from '../catalog.models';
       <del class="antes"><span class="sr-only">Precio normal: </span>{{ antes() }}</del>
     } @else {
       <span class="actual">{{ actual() }}</span>
+    }
+    @if (mayoreo(); as m) {
+      <span class="mayoreo">Mayoreo: {{ m }}</span>
     }
   `,
   styles: `
@@ -44,6 +50,11 @@ import { Producto } from '../catalog.models';
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
+    .mayoreo {
+      flex-basis: 100%;
+      color: var(--tinta-suave);
+      font-size: 0.8125rem;
+    }
     :host(.grande) .actual {
       font-family: var(--font-display);
       font-weight: 400;
@@ -52,6 +63,10 @@ import { Producto } from '../catalog.models';
     }
     :host(.grande) .antes {
       font-size: 1.125rem;
+    }
+    :host(.grande) .mayoreo {
+      margin-top: 0.35rem;
+      font-size: 0.9375rem;
     }
   `,
 })
@@ -62,4 +77,5 @@ export class ProductPrice {
   protected readonly promo = computed(() => enPromocion(this.producto()));
   protected readonly actual = computed(() => textoPrecio(this.producto()));
   protected readonly antes = computed(() => formatearPrecio(this.producto().precioAntes ?? 0));
+  protected readonly mayoreo = computed(() => textoMayoreo(this.producto()));
 }

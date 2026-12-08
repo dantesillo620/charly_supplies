@@ -1,4 +1,4 @@
-import { PRODUCTOS } from '../catalog/catalog.data';
+import { PRECIO_ENCENDEDORES, PRODUCTOS, textoMayoreo } from '../catalog/catalog.data';
 import { Producto } from '../catalog/catalog.models';
 import {
   MENSAJE_GENERAL,
@@ -28,7 +28,7 @@ describe('whatsapp', () => {
     const texto = decodeURIComponent(url.split('text=')[1]);
     expect(url.startsWith('https://wa.me/523320700734?text=')).toBe(true);
     expect(url).not.toContain(' ');
-    expect(texto).toContain('quiero pedir el Encendedor & Co (ref. enc-999) de $85.');
+    expect(texto).toContain('quiero pedir: Encendedor & Co (ref. enc-999) de $85.');
     expect(texto).toContain('costo de envío');
     expect(texto).toMatch(/Foto del producto: https?:\/\/[^ ]+\/catalogo\/enc-999$/);
   });
@@ -39,9 +39,29 @@ describe('whatsapp', () => {
     );
   });
 
-  it('todos los encendedores tienen precio de promoción', () => {
+  it('todos los encendedores usan el precio de PRECIO_ENCENDEDORES', () => {
+    const { regular, promocion } = PRECIO_ENCENDEDORES;
     const encendedores = PRODUCTOS.filter((p) => p.categoria === 'encendedores' && !p.esEjemplo);
-    expect(encendedores.length).toBe(8);
-    expect(encendedores.every((p) => p.precio === 85 && p.precioAntes === 120)).toBe(true);
+    expect(encendedores.length).toBeGreaterThan(0);
+    for (const p of encendedores) {
+      expect(p.precio).toBe(promocion ?? regular);
+      expect(p.precioAntes).toBe(promocion != null ? regular : undefined);
+    }
+  });
+
+  it('las referencias de los productos son únicas y sin espacios', () => {
+    const ids = PRODUCTOS.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.every((id) => /^[a-z0-9-]+$/.test(id))).toBe(true);
+  });
+
+  it('el precio de mayoreo es menor que el de menudeo', () => {
+    for (const p of PRODUCTOS.filter((x) => x.mayoreo)) {
+      expect(p.mayoreo!.precio).toBeLessThan(p.precio!);
+    }
+    expect(textoMayoreo({ ...base, precio: 180, mayoreo: { precio: 150, masDe: 5 } })).toBe(
+      '$150 c/u en más de 5 piezas',
+    );
+    expect(textoMayoreo(base)).toBe('');
   });
 });
